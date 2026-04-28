@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Photography — Pandey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0e0e0e;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HEADER ── */
+    header {
+      text-align: center;
+      padding: 70px 20px 50px;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 700;
+      letter-spacing: -.01em;
+      line-height: 1.1;
+    }
+
+    header h1 em {
+      font-style: italic;
+      color: #c084e8;
+    }
+
+    header p {
+      margin-top: 14px;
+      font-size: 1rem;
+      color: #888;
+      letter-spacing: .04em;
+    }
+
+    /* ── GRID ── */
+    .grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px 80px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 280px;
+      gap: 12px;
+    }
+
+    .wide { grid-column: span 2; }
+    .tall { grid-row:    span 2; }
+
+    /* ── CARD ── */
+    .card {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s ease;
+    }
+
+    .card:hover img { transform: scale(1.06); }
+
+    .card-caption {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.65) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity .28s;
+      display: flex;
+      align-items: flex-end;
+      padding: 18px 20px;
+      font-size: .85rem;
+      color: rgba(255,255,255,.85);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    .card:hover .card-caption { opacity: 1; }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.92);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s;
+    }
+
+    .lightbox.open { opacity: 1; pointer-events: all; }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 88vh;
+      border-radius: 8px;
+      object-fit: contain;
+      box-shadow: 0 30px 80px rgba(0,0,0,.7);
+    }
+
+    .lb-close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      font-size: 2rem;
+      color: #fff;
+      background: none;
+      border: none;
+      cursor: pointer;
+      opacity: .7;
+      transition: opacity .2s;
+    }
+
+    .lb-close:hover { opacity: 1; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 180px;
+      }
+      .tall { grid-row: span 1; }
+    }
+
+    @media (max-width: 420px) {
+      .grid { grid-template-columns: 1fr; grid-auto-rows: 220px; }
+      .wide { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Through the <em>lens</em></h1>
+    <p>Photography by Susan Pandey</p>
+  </header>
+
+  <!--
+    Replace src="https://picsum.photos/..." with src="images/your-photo.jpg"
+    when you have your own photos ready.
+  -->
+  <div class="grid">
+
+     <div class="card wide" onclick="openLb(this)">
+      <img src="images/img-1.JPG" alt="Picture of mine">
+      <div class="card-caption">Portrait<</div>
+    </div>
+     
+    <div class="card wide" onclick="openLb(this)">
+      <img src="images/img-2.JPG" alt="Picture of mine">
+      <div class="card-caption">Portrait<</div>
+    </div>
+
+    <div class="card wide" onclick="openLb(this)">
+      <img src="images/img-3.JPG" alt="Picture of my country temples">
+      <div class="card-caption">Portrait<</div>
+    </div>
+       
+    <div class="card wide" onclick="openLb(this)">
+      <img src="https://picsum.photos/seed/p1/900/500" alt="Landscape">
+      <div class="card-caption">Landscape</div>
+    </div>
+
+    <div class="card tall" onclick="openLb(this)">
+      <img src="https://picsum.photos/seed/p2/500/900" alt="Portrait">
+      <div class="card-caption">Portrait</div>
+    </div>
+
+    <div class="card" onclick="openLb(this)">
+      <img src="https://picsum.photos/seed/p3/500/500" alt="Urban">
+      <div class="card-caption">Urban</div>
+    </div>
+
+    <div class="card" onclick="openLb(this)">
+      <img src="https://picsum.photos/seed/p4/500/500" alt="Nature">
+      <div class="card-caption">Nature</div>
+    </div>
+
+    <div class="card tall" onclick="openLb(this)">
+      <img src="https://picsum.photos/seed/p5/500/900" alt="Architecture">
+      <div class="card-caption">Architecture</div>
+    </div>
+
+    <div class="card wide" onclick="openLb(this)">
+      <img src="https://picsum.photos/seed/p6/900/500" alt="Travel">
+      <div class="card-caption">Travel</div>
+    </div>
+
+    <div class="card" onclick="openLb(this)">
+      <img src="https://picsum.photos/seed/p7/500/500" alt="Abstract">
+      <div class="card-caption">Abstract</div>
+    </div>
+
+    <div class="card" onclick="openLb(this)">
+      <img src="https://picsum.photos/seed/p8/500/500" alt="Street">
+      <div class="card-caption">Street</div>
+    </div>
+
+    <div class="card wide" onclick="openLb(this)">
+      <img src="https://picsum.photos/seed/p9/900/500" alt="Golden Hour">
+      <div class="card-caption">Golden Hour</div>
+    </div>
+
+    <div class="card" onclick="openLb(this)">
+      <img src="https://picsum.photos/seed/p10/500/500" alt="Minimal">
+      <div class="card-caption">Minimal</div>
+    </div>
+
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLb(event)">
+    <button class="lb-close" onclick="document.getElementById('lightbox').classList.remove('open')">✕</button>
+    <img id="lbImg" src="" alt="">
+  </div>
+
+  <script>
+    function openLb(card) {
+      const img = card.querySelector('img');
+      document.getElementById('lbImg').src = img.src;
+      document.getElementById('lbImg').alt = img.alt;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLb(e) {
+      if (e.target === document.getElementById('lightbox'))
+        document.getElementById('lightbox').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
+    });
+  </script>
+
+</body>
+</html>
